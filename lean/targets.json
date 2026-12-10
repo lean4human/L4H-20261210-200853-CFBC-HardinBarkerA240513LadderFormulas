@@ -24,6 +24,30 @@
           "value": "给定前五项计数，递推式确定高度至少为六的所有计数，有理生成函数则刻画整个数列。"
         }
       },
+      "review": {
+        "boundary_cases": "The top-left existential excludes height zero. Height one has only the other-column neighbor and yields two admissible arrays. For positive heights the vertical checks exclude out-of-board neighbors, and at n = 6 every recurrence index is positive.",
+        "correspondence": {
+          "conclusion": "The frozen target is the conjunction of the universal signed recurrence with the denominator-cleared formal generating series identity, with identical coefficients and exponents to the original two FORMULA entries.",
+          "correspondence": "The count is defined by a filter of the entire finite board space. The local condition enumerates exactly the width-two orthogonal neighbors. Individual integer casts, natural index threshold and invertible formal denominator preserve the original assertions exactly.",
+          "definitions": "The original row-major order condition on a binary alphabet becomes precisely a zero top-left entry. The finite function space and per-cell orthogonal neighbor comparisons realize the original count at every positive height.",
+          "hypotheses": "Rows and columns retain their positions, boundaries are open, and the value one is optional. With offset one the natural recurrence domain begins at six. All recurrence arithmetic is signed over ℤ and the formal series has zero constant term.",
+          "reviewer": "site-review-FC-B5Ad8z8_B7g-PltHOt3R_-vK1uo7NKg_gKLf6Irk",
+          "scope": "The two equivalent descriptions of the same fixed width-two sequence form the registered target. The separately credited Mathar identity in FORMULA entry 3 and the width-three recurrence of A240514 concern independent questions with their own source coordinates.",
+          "source_statement": "OEIS A240513 revision 11 archived NAME, OFFSET and FORMULA entries 1–2 describe the two-column count and assert the order-five empirical recurrence and Barker’s empirical ordinary generating function. The frozen README reproduces these assertions in mathematical notation."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses finite enumeration, finite indices, integer arithmetic, and formal power series only. The proposed solution imports the fixed upstream module at 5f1bb01d92f79c036c93b564d2a7931573620ef4, whose declaration result exactly matches the target after unfolding.",
+        "domains": "Heights are positive integers in the original count. Lean extends the count to all natural heights with zero at height zero and quantifies the recurrence for n ≥ 6. Cell positions are Fin n × Fin 2, values Bool, and coefficient arithmetic is over ℤ.",
+        "evidence": {
+          "audit_sha256": "cc022c0bbf694b6bca4faca7af5de022f2e6f16daec52b5e9ad24da53b4ea391",
+          "owner_pull_request": 1,
+          "proposal_sha256": "66aee0a385eb789a70d186c416873ec0524721304b199d18d0dc54110c155b5a"
+        },
+        "nonvacuity": "The count at each height is an explicitly defined finite cardinality. The source starts 2, 3, 6, 10, 21, 42, and the n = 6 recurrence is meaningful. The formal series has a nonzero first coefficient, and all larger recurrence indices remain in scope.",
+        "preparer": "site-publication-9fb014db8f84246d374009419410294ef5abc8b3",
+        "reviewer": "site-review-FC-B5Ad8z8_B7g-PltHOt3R_-vK1uo7NKg_gKLf6Irk",
+        "source_sha256": "c8fa587f08fdd8fb32916209fd41fb256428e6bec7063d0e4b8a314562ae515b",
+        "target_digest": "3c195d8a31b183fb8ae4bee1bb6d01534ad428315e921401d21de847668bfadf"
+      },
       "source": {
         "authors": [
           "R. H. Hardin",
@@ -35,7 +59,7 @@
         "revision": "9fb014db8f84246d374009419410294ef5abc8b3",
         "sha256": "c8fa587f08fdd8fb32916209fd41fb256428e6bec7063d0e4b8a314562ae515b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c195d8a31b183fb8ae4bee1bb6d01534ad428315e921401d21de847668bfadf"
     }
   }
