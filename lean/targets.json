@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-200853-CFBC-HardinBarkerA240513LadderFormulas",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ be the number of $n\\times 2$ arrays with entries in $\\{0,1\\}$ whose top-left entry is $0$ and in which no cell has exactly two orthogonal neighbours with the same entry as that cell. Do the following two empirical formulas in OEIS A240513 hold?\n\n$$\na(n)=2a(n-1)+a(n-2)-a(n-3)-2a(n-4)+a(n-5),\n\\qquad n\\ge 6,\n$$\n\n$$\nF(x)=\\sum_{n\\ge 1}a(n)x^n\n=\\frac{x(2-x)(1-x^2-2x^3)}{(1-x)(1-x-2x^2-x^3+x^4)}.\n$$",
+          "title": "Hardin and Barker’s recurrence and generating function for two-column binary arrays (OEIS A240513)",
+          "value": "The recurrence determines every count from height six onward given the first five counts, and the rational generating function encodes the full sequence."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $n\\times 2$ 二元数组数。左上角为 $0$，且每个格子与其数值相同的正交邻格数都不等于 $2$。OEIS A240513 中的下列两条经验公式是否成立？\n\n$$\na(n)=2a(n-1)+a(n-2)-a(n-3)-2a(n-4)+a(n-5),\n\\qquad n\\ge 6,\n$$\n\n$$\nF(x)=\\sum_{n\\ge 1}a(n)x^n\n=\\frac{x(2-x)(1-x^2-2x^3)}{(1-x)(1-x-2x^2-x^3+x^4)}.\n$$",
+          "title": "Hardin 与 Barker 的两列二元阵列递推式和生成函数猜想（OEIS A240513）",
+          "value": "给定前五项计数，递推式确定高度至少为六的所有计数，有理生成函数则刻画整个数列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin",
+          "Colin Barker"
+        ],
+        "locator": "OEIS A240513, NAME, OFFSET (1,1), AUTHOR, FORMULA entries 1 and 2. First line “Empirical: a(n) = 2*a(n-1) + a(n-2) - a(n-3) - 2*a(n-4) + a(n-5).” Second line “Empirical g.f.”, credited to Colin Barker, 24 February 2018.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin contributed the sequence on 6 April 2014. The empirical recurrence has no individual attribution in the archived entry. Colin Barker contributed the empirical generating function on 24 February 2018. Trureturing proves both formulas for the literal two-column count in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA240513Ladder.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+        "revision": "9fb014db8f84246d374009419410294ef5abc8b3",
+        "sha256": "c8fa587f08fdd8fb32916209fd41fb256428e6bec7063d0e4b8a314562ae515b"
+      },
+      "state": "preparing",
+      "target_digest": "3c195d8a31b183fb8ae4bee1bb6d01534ad428315e921401d21de847668bfadf"
+    }
+  }
 }
