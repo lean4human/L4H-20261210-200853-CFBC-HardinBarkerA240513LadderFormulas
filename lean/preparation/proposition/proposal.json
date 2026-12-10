@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the number of $n\\times 2$ arrays with entries in $\\{0,1\\}$",
+      "id": "array-count",
+      "lean_fragment": "private def hardinA240513Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 2 → Bool => hardinA240513Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose top-left entry is $0$ and in which no cell has exactly two orthogonal neighbours with the same entry as that cell.",
+      "id": "first-entry",
+      "lean_fragment": "private def hardinA240513Legal {n : ℕ} (A : Fin n × Fin 2 → Bool) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = false) ∧\n  ∀ (i : Fin n) (j : Fin 2),\n    hardinA240513EqualBit (A (i, j.rev)) (A (i, j)) +\n      (if h : 0 < i.val then\n        hardinA240513EqualBit (A (⟨i.val - 1, by omega⟩, j)) (A (i, j)) else 0) +\n      (if h : i.val + 1 < n then\n        hardinA240513EqualBit (A (⟨i.val + 1, h⟩, j)) (A (i, j)) else 0) ≠ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rows and columns are labelled. The neighbours of a cell are its horizontally or vertically adjacent cells within the array. The entry $1$ may be absent.",
+      "id": "orthogonal-neighbors",
+      "lean_fragment": "private def hardinA240513EqualBit (x y : Bool) : ℕ := if x = y then 1 else 0\n\nprivate def hardinA240513Legal {n : ℕ} (A : Fin n × Fin 2 → Bool) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = false) ∧\n  ∀ (i : Fin n) (j : Fin 2),\n    hardinA240513EqualBit (A (i, j.rev)) (A (i, j)) +\n      (if h : 0 < i.val then\n        hardinA240513EqualBit (A (⟨i.val - 1, by omega⟩, j)) (A (i, j)) else 0) +\n      (if h : i.val + 1 < n then\n        hardinA240513EqualBit (A (⟨i.val + 1, h⟩, j)) (A (i, j)) else 0) ≠ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=2a(n-1)+a(n-2)-a(n-3)-2a(n-4)+a(n-5),\n\\qquad n\\ge 6,\n$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "    (∀ n : ℕ, 6 ≤ n →\n      (hardinA240513Count n : ℤ) = 2 * (hardinA240513Count (n - 1) : ℤ) + (hardinA240513Count (n - 2) : ℤ) - (hardinA240513Count (n - 3) : ℤ) -\n        2 * (hardinA240513Count (n - 4) : ℤ) + (hardinA240513Count (n - 5) : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Arithmetic in the recurrence is over $\\mathbb{Z}$. Set $a(0)=0$ for the power series. The denominator has constant coefficient $1$, so the displayed quotient is taken in $\\mathbb{Z}[[x]]$, and the Lean goal states the identity after multiplication by that denominator.",
+      "id": "formal-series-convention",
+      "lean_fragment": "    (1 - X) * (1 - X - 2 * X ^ 2 - X ^ 3 + X ^ 4) *\n        (PowerSeries.mk fun n => (hardinA240513Count n : ℤ)) =\n      X * (2 - X) * (1 - X ^ 2 - 2 * X ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF(x)=\\sum_{n\\ge 1}a(n)x^n\n=\\frac{x(2-x)(1-x^2-2x^3)}{(1-x)(1-x-2x^2-x^3+x^4)}.\n$$",
+      "id": "generating-function",
+      "lean_fragment": "    (1 - X) * (1 - X - 2 * X ^ 2 - X ^ 3 + X ^ 4) *\n        (PowerSeries.mk fun n => (hardinA240513Count n : ℤ)) =\n      X * (2 - X) * (1 - X ^ 2 - 2 * X ^ 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9fb014db8f84246d374009419410294ef5abc8b3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes both empirical formulas using the literal finite array count, signed integer arithmetic and formal power series. The fixed Trureturing declaration HardinA240513Ladder.result proves the conjunction with identical definitions and coefficients.",
+      "credit": "R. H. Hardin is the sequence author (6 April 2014). The recurrence is unsigned in the archived entry. Colin Barker supplied the empirical generating function on 24 February 2018. The later formal proof is credited to Trureturing at the fixed declaration and commit.",
+      "motivation": "OEIS A240513 counts two-column binary arrays under a row-major first-occurrence convention and an orthogonal-neighbor exclusion. The first two empirical FORMULA entries ask for exact recurrence and generating-function identities for the entire count sequence.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the number of $n\\times 2$ arrays with entries in $\\{0,1\\}$ whose top-left entry is $0$ and in which no cell has exactly two orthogonal neighbours with the same entry as that cell. Do the following two empirical formulas in OEIS A240513 hold?\n\n$$\na(n)=2a(n-1)+a(n-2)-a(n-3)-2a(n-4)+a(n-5),\n\\qquad n\\ge 6,\n$$\n\n$$\nF(x)=\\sum_{n\\ge 1}a(n)x^n\n=\\frac{x(2-x)(1-x^2-2x^3)}{(1-x)(1-x-2x^2-x^3+x^4)}.\n$$",
+      "title": "Hardin and Barker’s recurrence and generating function for two-column binary arrays (OEIS A240513)"
+    },
+    "zh": {
+      "contribution": "冻结命题采用带标号数组的原始有限计数、有符号整数运算和形式幂级数，同时陈述两条经验公式。Trureturing 固定声明 HardinA240513Ladder.result 的两项结论及计数定义与该目标一致。",
+      "credit": "数列作者为 R. H. Hardin（2014 年 4 月 6 日）。档案中递推式无单独署名；经验生成函数由 Colin Barker 于 2018 年 2 月 24 日贡献。后续形式化证明归功于固定版本的 Trureturing 声明。",
+      "motivation": "OEIS A240513 计数满足行优先引入数值规则和正交邻格排除规则的两列二元数组。FORMULA 前两条经验公式要求确定该计数数列的递推式与生成函数。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $n\\times 2$ 二元数组数。左上角为 $0$，且每个格子与其数值相同的正交邻格数都不等于 $2$。OEIS A240513 中的下列两条经验公式是否成立？\n\n$$\na(n)=2a(n-1)+a(n-2)-a(n-3)-2a(n-4)+a(n-5),\n\\qquad n\\ge 6,\n$$\n\n$$\nF(x)=\\sum_{n\\ge 1}a(n)x^n\n=\\frac{x(2-x)(1-x^2-2x^3)}{(1-x)(1-x-2x^2-x^3+x^4)}.\n$$",
+      "title": "Hardin 与 Barker 的两列二元阵列递推式和生成函数猜想（OEIS A240513）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-200853-CFBC-HardinBarkerA240513LadderFormulas",
+  "review_scope": {
+    "boundary_cases": "The top-left existential excludes height zero. Height one has only the other-column neighbor and yields two admissible arrays. For positive heights the vertical checks exclude out-of-board neighbors, and at n = 6 every recurrence index is positive.",
+    "correspondence": {
+      "conclusion": "The frozen target is the conjunction of the universal signed recurrence with the denominator-cleared formal generating series identity, with identical coefficients and exponents to the original two FORMULA entries.",
+      "correspondence": "The count is defined by a filter of the entire finite board space. The local condition enumerates exactly the width-two orthogonal neighbors. Individual integer casts, natural index threshold and invertible formal denominator preserve the original assertions exactly.",
+      "definitions": "The original row-major order condition on a binary alphabet becomes precisely a zero top-left entry. The finite function space and per-cell orthogonal neighbor comparisons realize the original count at every positive height.",
+      "hypotheses": "Rows and columns retain their positions, boundaries are open, and the value one is optional. With offset one the natural recurrence domain begins at six. All recurrence arithmetic is signed over ℤ and the formal series has zero constant term.",
+      "reviewer": "site-review-FC-B5Ad8z8_B7g-PltHOt3R_-vK1uo7NKg_gKLf6Irk",
+      "scope": "The two equivalent descriptions of the same fixed width-two sequence form the registered target. The separately credited Mathar identity in FORMULA entry 3 and the width-three recurrence of A240514 concern independent questions with their own source coordinates.",
+      "source_statement": "OEIS A240513 revision 11 archived NAME, OFFSET and FORMULA entries 1–2 describe the two-column count and assert the order-five empirical recurrence and Barker’s empirical ordinary generating function. The frozen README reproduces these assertions in mathematical notation."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses finite enumeration, finite indices, integer arithmetic, and formal power series only. The proposed solution imports the fixed upstream module at 5f1bb01d92f79c036c93b564d2a7931573620ef4, whose declaration result exactly matches the target after unfolding.",
+    "domains": "Heights are positive integers in the original count. Lean extends the count to all natural heights with zero at height zero and quantifies the recurrence for n ≥ 6. Cell positions are Fin n × Fin 2, values Bool, and coefficient arithmetic is over ℤ.",
+    "nonvacuity": "The count at each height is an explicitly defined finite cardinality. The source starts 2, 3, 6, 10, 21, 42, and the n = 6 recurrence is meaningful. The formal series has a nonzero first coefficient, and all larger recurrence indices remain in scope.",
+    "preparer": "site-publication-9fb014db8f84246d374009419410294ef5abc8b3",
+    "reviewer": "site-review-FC-B5Ad8z8_B7g-PltHOt3R_-vK1uo7NKg_gKLf6Irk",
+    "source_sha256": "c8fa587f08fdd8fb32916209fd41fb256428e6bec7063d0e4b8a314562ae515b",
+    "target_digest": "3c195d8a31b183fb8ae4bee1bb6d01534ad428315e921401d21de847668bfadf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin",
+      "Colin Barker"
+    ],
+    "locator": "OEIS A240513, NAME, OFFSET (1,1), AUTHOR, FORMULA entries 1 and 2. First line “Empirical: a(n) = 2*a(n-1) + a(n-2) - a(n-3) - 2*a(n-4) + a(n-5).” Second line “Empirical g.f.”, credited to Colin Barker, 24 February 2018.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin contributed the sequence on 6 April 2014. The empirical recurrence has no individual attribution in the archived entry. Colin Barker contributed the empirical generating function on 24 February 2018. Trureturing proves both formulas for the literal two-column count in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA240513Ladder.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+    "revision": "9fb014db8f84246d374009419410294ef5abc8b3",
+    "sha256": "c8fa587f08fdd8fb32916209fd41fb256428e6bec7063d0e4b8a314562ae515b"
+  },
+  "source_digest": "c8fa587f08fdd8fb32916209fd41fb256428e6bec7063d0e4b8a314562ae515b",
+  "sources": {
+    "README.md": {
+      "sha256": "c8fa587f08fdd8fb32916209fd41fb256428e6bec7063d0e4b8a314562ae515b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def hardinA240513EqualBit (x y : Bool) : ℕ := if x = y then 1 else 0\n\nprivate def hardinA240513Legal {n : ℕ} (A : Fin n × Fin 2 → Bool) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = false) ∧\n  ∀ (i : Fin n) (j : Fin 2),\n    hardinA240513EqualBit (A (i, j.rev)) (A (i, j)) +\n      (if h : 0 < i.val then\n        hardinA240513EqualBit (A (⟨i.val - 1, by omega⟩, j)) (A (i, j)) else 0) +\n      (if h : i.val + 1 < n then\n        hardinA240513EqualBit (A (⟨i.val + 1, h⟩, j)) (A (i, j)) else 0) ≠ 2\n\nprivate instance {n : ℕ} (A : Fin n × Fin 2 → Bool) : Decidable (hardinA240513Legal A) :=\n  inferInstanceAs (Decidable ((_ : Prop) ∧ ∀ _ _, (_ : ℕ) ≠ 2))\n\nprivate def hardinA240513Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 2 → Bool => hardinA240513Legal A)).card\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n    (∀ n : ℕ, 6 ≤ n →\n      (hardinA240513Count n : ℤ) = 2 * (hardinA240513Count (n - 1) : ℤ) + (hardinA240513Count (n - 2) : ℤ) - (hardinA240513Count (n - 3) : ℤ) -\n        2 * (hardinA240513Count (n - 4) : ℤ) + (hardinA240513Count (n - 5) : ℤ)) ∧\n    (1 - X) * (1 - X - 2 * X ^ 2 - X ^ 3 + X ^ 4) *\n        (PowerSeries.mk fun n => (hardinA240513Count n : ℤ)) =\n      X * (2 - X) * (1 - X ^ 2 - 2 * X ^ 3)\n",
+    "state": "preparing",
+    "target_digest": "3c195d8a31b183fb8ae4bee1bb6d01534ad428315e921401d21de847668bfadf"
+  },
+  "target_id": "proposition"
+}
