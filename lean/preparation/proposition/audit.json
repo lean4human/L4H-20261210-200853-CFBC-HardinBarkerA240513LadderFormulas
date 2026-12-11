@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height one the two column positions remain distinct. At height zero the first-row condition eliminates the unique empty assignment.",
+      "clause": "array-count",
+      "conclusion": "The cardinality of the filtered universe defines the literal count a(n) at every positive height.",
+      "definitions": "Fin n × Fin 2 → Bool gives one function for each binary array at fixed labelled row and column positions. Finset.univ contains every such function.",
+      "dependencies": "Mathlib finite types, Bool, finite function enumeration and filtering supply the cardinality. The count refers to hardinA240513Legal.",
+      "hypotheses": "The array has exactly two columns and a positive number of rows in the source. The finite filter imposes the source legality conditions.",
+      "nonvacuity": "The finite domain is concrete at each height. At height one both binary arrays with leading zero are admissible.",
+      "quantifiers": "For each positive integer height, every assignment of binary values to the labelled cell positions belongs to the finite candidate space.",
+      "scope_and_credit": "OEIS A240513 NAME and OFFSET at archived lines 131 and 184 define the width-two sequence credited to R. H. Hardin at line 344.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the existential is false. For positive n, including n = 1, the condition selects exactly the boards whose top-left entry is zero.",
+      "clause": "first-entry",
+      "conclusion": "The conjunction imposes the top-left zero and the local neighbor-count exclusion on every cell counted by a(n).",
+      "definitions": "For a binary alphabet introduced in row-major order, the first cell has value zero. Lean expresses this by row index zero and Bool false in column zero.",
+      "dependencies": "The finite row index and Bool false encode first occurrence normalization directly, and all remaining cells are unconstrained except by the stated neighbor rule.",
+      "hypotheses": "Positive height supplies a unique first row. The other binary value may occur or be absent, as the frozen assumptions explicitly allow.",
+      "nonvacuity": "The height-one assignments (0,0) and (0,1) both satisfy the leading-zero condition and local exclusion.",
+      "quantifiers": "The first-row existential ranges over Fin n, and the subsequent legality condition quantifies every row and both columns.",
+      "scope_and_credit": "The row-major introduction convention is part of Hardin’s original sequence NAME at source line 131. The normalization uses the binary alphabet in that line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one both vertical contributions vanish. At the first or last row of a taller board exactly one vertical contribution vanishes.",
+      "clause": "orthogonal-neighbors",
+      "conclusion": "The sum of the indicators of the actual orthogonal neighbors must differ from two, precisely the exclusion in the source NAME.",
+      "definitions": "The equal-bit indicator is one for equal values and zero otherwise. Fin.rev gives the unique other column and the two conditionals give the in-board adjacent rows.",
+      "dependencies": "The local rule uses the finite index reversal on Fin 2, comparisons on natural indices, and Bool equality. It does not require additional graph structure.",
+      "hypotheses": "Open boundaries are represented by the tests 0 < i.val and i.val + 1 < n. The vertical contribution is zero whenever the corresponding neighbor is absent.",
+      "nonvacuity": "At height one every cell has only one available neighbor, so the forbidden count of two cannot occur and the two leading-zero boards are counted.",
+      "quantifiers": "For every cell indexed by i in Fin n and j in Fin 2, compare the possible horizontal and vertical neighbors to that cell.",
+      "scope_and_credit": "OEIS A240513 NAME at line 131 gives horizontal and vertical neighbors. The frozen labelled-array assumptions preserve the source counting convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 6 all five predecessors are positive, including a(1). From the displayed data the two sides give 42 at this first recurrence index.",
+      "clause": "signed-recurrence",
+      "conclusion": "The equality has coefficients 2, 1, −1, −2, 1 at lags one through five, matching the first empirical FORMULA entry verbatim in meaning.",
+      "definitions": "Each occurrence of a(n-k) is the same literal finite array count, cast individually to the integers before the signed arithmetic.",
+      "dependencies": "The finite count is cast to ℤ, so subtraction is signed rather than truncated natural subtraction. Natural index subtraction is exact under 6 ≤ n.",
+      "hypotheses": "The only index restriction is n ≥ 6. The arrays and neighbor convention are fixed by the count definition, with no hypothesis on unknown terms.",
+      "nonvacuity": "The indexing domain contains six and every larger natural. The original counts define both sides for every such index.",
+      "quantifiers": "The first conjunct quantifies every natural n satisfying 6 ≤ n, exactly the positive-index domain on which all five preceding terms are defined.",
+      "scope_and_credit": "OEIS A240513 FORMULA line 241 contains the unsigned empirical recurrence. Hardin is credited for the sequence and the individual recurrence authorship remains unrecorded.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the row-existence condition is false, so the constant coefficient is zero. Both factors of the denominator have constant coefficient one.",
+      "clause": "formal-series-convention",
+      "conclusion": "Since the denominator is a unit in the integer formal power series ring, clearing it is equivalent to the displayed rational generating function.",
+      "definitions": "PowerSeries.mk of the integer-cast count assigns that count to each coefficient. X is the formal indeterminate and the two denominator factors have constant coefficient one.",
+      "dependencies": "Mathlib PowerSeries over ℤ supplies the coefficient constructor, X, polynomial arithmetic and formal unit interpretation. The count at zero is determined by the same finite filter.",
+      "hypotheses": "OEIS offset one means the source ordinary generating function starts at n = 1. The count is extended canonically by zero at index zero.",
+      "nonvacuity": "The denominator has a unique formal inverse and the coefficient sequence is defined for every k by the finite count. No convergence or nonzero-real-variable condition is needed.",
+      "quantifiers": "The coefficient function ranges over every natural k, including zero. The identity is an equality of integer formal power series.",
+      "scope_and_credit": "The series convention follows from OEIS OFFSET at line 184 and the generating function at line 243. The frozen manuscript explicitly records the clearing of the denominator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is zero and a(1) is two, consistent with the displayed series and the offset. The unit denominator handles the full series without exceptional input values.",
+      "clause": "generating-function",
+      "conclusion": "Multiplying the source quotient by its denominator yields precisely the frozen second conjunct. Every coefficient, exponent, sign and factor agrees with the archived empirical g.f.",
+      "definitions": "The numerator is X(2−X)(1−X²−2X³) and the denominator is (1−X)(1−X−2X²−X³+X⁴). The series coefficients are the literal two-column counts.",
+      "dependencies": "The polynomial operations and PowerSeries.mk are from Mathlib. Together with the count definition they fix the entire series independently of the assertion to be proved.",
+      "hypotheses": "The formal-series setting and constant-one denominator make the rational expression meaningful over ℤ. There is no analytic convergence hypothesis.",
+      "nonvacuity": "At least one positive-index coefficient is nonzero since there are two admissible height-one arrays. Equality is substantive for the infinite formal sequence.",
+      "quantifiers": "The second conjunct asserts one equality in PowerSeries ℤ, hence an equality at every coefficient index, with the source sum starting at positive height.",
+      "scope_and_credit": "OEIS FORMULA line 243 explicitly credits Colin Barker on 24 February 2018. The fixed Trureturing declaration result proves the complete series identity as well as the recurrence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66aee0a385eb789a70d186c416873ec0524721304b199d18d0dc54110c155b5a",
+  "repository": "lean4human/L4H-20261210-200853-CFBC-HardinBarkerA240513LadderFormulas",
+  "reviewer_operation": "site-review-FC-B5Ad8z8_B7g-PltHOt3R_-vK1uo7NKg_gKLf6Irk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived original OEIS entry A240513 gives the array definition at NAME line 131, initial data at line 148, offset at line 184 and the two empirical assertions at FORMULA lines 241 and 243. AUTHOR line 344 credits Hardin for the sequence, and line 243 specifically credits Barker for the generating function. Every definition and assumption in the frozen README lines 5–23 is reflected in the frozen Target.lean lines 3–28, including the positive-index count, leading-zero convention, unrestricted optional one, orthogonal open boundaries, signed recurrence from height six, zero constant coefficient and the complete rational generating function. The separately credited third FORMULA entry at line 245 is an independent relation to A105309. The fixed upstream declaration result states and proves exactly both selected original empirical formulas.",
+  "source_digest": "c8fa587f08fdd8fb32916209fd41fb256428e6bec7063d0e4b8a314562ae515b",
+  "target_id": "proposition"
+}
